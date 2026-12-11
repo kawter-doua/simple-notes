@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: simple-notes-service
-  namespace: default
+  namespace: simple-notes
 spec:
   type: NodePort
   selector:

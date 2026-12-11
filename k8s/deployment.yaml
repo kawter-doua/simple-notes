@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: simple-notes-api
-  namespace: default
+  namespace: simple-notes
   labels:
     app: simple-notes
 spec:
@@ -18,9 +18,17 @@ spec:
       containers:
       - name: api
         image: kikarachida/simple-notes-api:latest
-        imagePullPolicy: Allways
+        imagePullPolicy: Always
         ports:
         - containerPort: 3000
         env:
         - name: PORT
-          value: "3000"
+          valueFrom:
+            configMapKeyRef:
+              name: simple-notes-config
+              key: PORT
+        - name: APP_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: simple-notes-config
+              key: APP_NAME
